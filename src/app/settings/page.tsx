@@ -186,7 +186,7 @@ function Settings() {
 
             title="Session length"
             right={
-              <div className="w-36">
+              <div className="w-[7.5rem]">
                 <Segmented label="Session length" value={p.minutes} onChange={(m: Minutes) => update({ minutes: m })} options={[{ value: 15, label: "15" }, { value: 25, label: "25" }, { value: 45, label: "45" }]} />
               </div>
             }

@@ -282,13 +282,13 @@ export default function TodayPage() {
 
         {view.streak.days >= 2 ? (
           <Link href="/progress" className="mt-5 block active:opacity-90">
-            <Card tone="banner" className="flex items-center gap-4">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/20" aria-hidden>
+            <Card tone="banner" className="flex items-center gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/20" aria-hidden>
                 <Flame className="size-6" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-title-3">You&apos;re on a {view.streak.days}-day streak!</span>
-                <span className="block text-subhead text-white/85">Keep going, you&apos;re doing great.</span>
+                <span className="block text-title-3">{view.streak.days}-day streak!</span>
+                <span className="block text-subhead text-white/85">Keep it going, nice work.</span>
               </span>
               <ChevronRight className="size-6 shrink-0" aria-hidden />
             </Card>
@@ -321,7 +321,7 @@ export default function TodayPage() {
             <h2 id="coming-title" className="px-1 pb-2.5 text-title-3">
               Coming up
             </h2>
-            <ul className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+            <ul className="-mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
               {view.coming.map((c, i) => (
                 <li key={c.day} className="w-[42%] shrink-0 snap-start">
                   <Card tone={i % 2 === 0 ? "soft" : "plain"} className="relative h-[150px] overflow-hidden p-4">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, Check, Minus, Plus, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +37,7 @@ const VARIANTS = {
 const SIZES = { lg: "h-[52px] w-full text-headline", md: "h-11 px-5 text-headline", sm: "h-9 px-4 text-subhead font-semibold" };
 
 export function Button({ children, variant = "filled", size = "lg", arrow, onClick, href, disabled, className, type = "button", label }: ButtonProps) {
-  const cls = cn("inline-flex items-center justify-center gap-2 rounded-full transition-opacity select-none disabled:opacity-40", VARIANTS[variant], SIZES[size], className);
+  const cls = cn("inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap transition-opacity select-none disabled:opacity-40", VARIANTS[variant], SIZES[size], className);
   const inner = (
     <>
       {children}
@@ -87,7 +87,7 @@ export function Segmented<T extends string | number>({ options, value, onChange,
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={cn("h-9 flex-1 rounded-full px-2 text-subhead transition-colors", on ? "bg-surface font-semibold text-accent-ink shadow-[0_1px_3px_rgb(16_24_40/0.12)]" : "font-medium text-label-2")}
+            className={cn("h-9 flex-1 rounded-full px-2 text-subhead whitespace-nowrap transition-colors", on ? "bg-surface font-semibold text-accent-ink shadow-[0_1px_3px_rgb(16_24_40/0.12)]" : "font-medium text-label-2")}
           >
             {o.label}
           </button>
@@ -97,19 +97,47 @@ export function Segmented<T extends string | number>({ options, value, onChange,
   );
 }
 
-/** − value + with big targets, for reps, seconds and kilograms. */
+/**
+ * − value + with big targets, for reps, seconds and kilograms. The value is also a field: tap it
+ * and type the number instead of tapping + over and over.
+ */
 export function Stepper({ value, onChange, min = 0, max = 999, step = 1, unit, label, size = "md" }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; unit?: string; label: string; size?: "md" | "lg" }) {
   const big = size === "lg";
+  const whole = Number.isInteger(step);
+  // What's being typed; null when the field isn't being edited and shows the value itself.
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = draft ?? String(value);
   const btn = cn("flex shrink-0 items-center justify-center rounded-full bg-fill text-label active:bg-fill-2 disabled:opacity-30", big ? "size-14" : "size-10");
+  const type = (text: string) => {
+    const clean = text.replace(",", ".").replace(whole ? /[^0-9]/g : /[^0-9.]/g, "");
+    setDraft(clean);
+    const n = parseFloat(clean);
+    if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, +n.toFixed(whole ? 0 : 1))));
+  };
   return (
     <div className="flex items-center gap-3" role="group" aria-label={label}>
       <button type="button" className={btn} aria-label={`Less ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(Math.max(min, +(value - step).toFixed(2)))}>
         <Minus className={big ? "size-6" : "size-4"} strokeWidth={2.6} aria-hidden />
       </button>
-      <span className={cn("min-w-14 text-center tabular", big ? "text-[44px] leading-none font-bold tracking-[-0.02em]" : "text-[18px] font-semibold")} aria-live="polite">
-        {value}
+      <label className={cn("flex min-w-14 items-baseline justify-center whitespace-nowrap tabular", big ? "text-[44px] leading-none font-bold tracking-[-0.02em]" : "text-[18px] font-semibold")}>
+        <input
+          type="text"
+          inputMode={whole ? "numeric" : "decimal"}
+          enterKeyHint="done"
+          aria-label={label}
+          value={shown}
+          onFocus={(e) => {
+            setDraft(String(value));
+            e.currentTarget.select();
+          }}
+          onChange={(e) => type(e.target.value)}
+          onBlur={() => setDraft(null)}
+          onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+          style={{ width: `${Math.max(1, shown.length) + 0.3}ch` }}
+          className="rounded-[10px] bg-transparent text-center caret-primary outline-none focus:bg-fill"
+        />
         {unit ? <span className={cn("ml-1 font-sans font-medium text-label-2", big ? "text-title-3" : "text-subhead")}>{unit}</span> : null}
-      </span>
+      </label>
       <button type="button" className={btn} aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(Math.min(max, +(value + step).toFixed(2)))}>
         <Plus className={big ? "size-6" : "size-4"} strokeWidth={2.6} aria-hidden />
       </button>
@@ -147,7 +175,7 @@ export function Pill({ on, onClick, children, label }: { on: boolean; onClick: (
       aria-pressed={on}
       aria-label={label}
       onClick={onClick}
-      className={cn("flex h-10 min-w-11 items-center justify-center gap-1.5 rounded-full px-4 text-subhead font-semibold transition-colors", on ? "bg-primary text-on-primary" : "bg-fill text-label")}
+      className={cn("flex h-10 min-w-11 items-center justify-center gap-1.5 rounded-full px-4 text-subhead font-semibold whitespace-nowrap transition-colors", on ? "bg-primary text-on-primary" : "bg-fill text-label")}
     >
       {on ? <Check className="size-4" strokeWidth={3} aria-hidden /> : null}
       {children}

@@ -79,8 +79,9 @@ All in `src/components/ui/` and `src/components/brand/`.
 
 | Component | Brand board pattern |
 | --- | --- |
-| `Button` | Primary: `filled` blue, `dark` black, `outline` blue outline, `tinted` light blue — with `arrow`. Secondary: `gray` (Cancel), `outline-dark` (Learn More), `contrast` (Continue). Hover/pressed `primary-hover`; disabled light blue. 52px pills. |
+| `Button` | Primary: `filled` blue, `dark` black, `outline` blue outline, `tinted` light blue — with `arrow`. Secondary: `gray` (Cancel), `outline-dark` (Learn More), `contrast` (Continue). Hover/pressed `primary-hover`; disabled light blue. 52px pills. A label never wraps: when buttons share a row and won't fit at 360px, give them `flex-auto` in a `flex-wrap` row or move one to its own full-width row. |
 | `TextField` | White pill, leading icon, blue border on focus. |
+| `Stepper` | − value + for reps, seconds and kilograms. The value is also a field: tap it to type the number (numeric keypad), clamped to the range on entry. |
 | `Tag` | Chips: blue (selected/category), light blue, grey. |
 | `Status` | Soft label with a dot and a word: active (green), done (blue), upcoming (grey), problem (red). |
 | `Toggle`, `Choice`, `Pill`, `Segmented` | Blue when on/selected, plus a dot, tick or raised segment — never colour alone. |
@@ -109,11 +110,11 @@ All in `src/components/ui/` and `src/components/brand/`.
 - Light-first. The welcome screen is the one always-dark screen (the board's black logo tile);
   black elevated cards (`tone="hero"`) carry today's plan, the strength score, the body map and the
   weekly charts.
-- Design at 360px first; no horizontal scroll at 360 or 390.
+- Design at 360px first; no horizontal scroll at 360 or 390. Short text — buttons, pills, labels, titles — stays on one line at 360px; only sentences wrap.
+- A card rail that bleeds to the screen edge (`-mx-4 px-4`) also takes `scroll-px-4`, so a snapped card lines up with the page edge instead of the screen edge.
 - Home's top bar carries the logo (`NavBar brand`) instead of a name; the greeting below is its heading.
 - Animations opt out under `prefers-reduced-motion`.
 
 ## 7. Voice
 
-Plain, warm, upbeat, never pushy: "Small steps. Big changes." "You're on a 5-day streak! Keep
-going, you're doing great." Copy lives in `src/lib/copy.ts`.
+Plain, warm, upbeat, never pushy: "Small steps. Big changes." "5-day streak! Keep it going, nice work." Copy lives in `src/lib/copy.ts`.

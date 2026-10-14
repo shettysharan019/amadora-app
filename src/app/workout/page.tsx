@@ -444,16 +444,16 @@ function Run({ a, onDone }: { a: Active; onDone: (d: { session: SessionLog; reco
               </Button>
             ) : null}
             {mode !== "start" && !(mode === "prep" && step.phase === "test") ? (
-              <div className="flex gap-2">
-                <Button variant="gray" size="md" className="flex-1" onClick={togglePause}>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="gray" size="md" className="flex-auto" onClick={togglePause}>
                   {paused ? <Play className="size-5" aria-hidden /> : <Pause className="size-5" aria-hidden />} {paused ? "Resume" : "Pause"}
                 </Button>
                 {step.phase === "warmup" || step.phase === "cooldown" ? (
-                  <Button variant="gray" size="md" className="flex-1" onClick={() => skipPhase(step.phase as "warmup" | "cooldown")}>
+                  <Button variant="gray" size="md" className="flex-auto" onClick={() => skipPhase(step.phase as "warmup" | "cooldown")}>
                     <SkipForward className="size-5" aria-hidden /> Skip {step.phase === "warmup" ? "warm-up" : "rest of it"}
                   </Button>
                 ) : mode === "prep" ? (
-                  <Button variant="gray" size="md" className="flex-1" onClick={() => enterWork(step)}>
+                  <Button variant="gray" size="md" className="flex-auto" onClick={() => enterWork(step)}>
                     <SkipForward className="size-5" aria-hidden /> Go now
                   </Button>
                 ) : null}
@@ -531,15 +531,17 @@ function RestView({ seconds, total, next, a, paused, onAdd, onSkip, onPause }: {
           <span className="block text-subhead text-label-2 tabular">{amountText(next)}</span>
         </span>
       </div>
-      <div className="mt-auto flex w-full gap-2 pb-4">
-        <Button variant="gray" size="md" className="flex-1" onClick={onAdd}>
-          <Plus className="size-5" aria-hidden /> 15 s
-        </Button>
-        <Button variant="gray" size="md" className="flex-1" onClick={onPause}>
-          {paused ? <Play className="size-5" aria-hidden /> : <Pause className="size-5" aria-hidden />} {paused ? "Resume" : "Pause"}
-        </Button>
-        <Button size="md" className="flex-1" onClick={onSkip}>
-          <SkipForward className="size-5" aria-hidden /> Skip
+      <div className="mt-auto flex w-full flex-col gap-2 pb-4">
+        <div className="flex gap-2">
+          <Button variant="gray" size="md" className="flex-1" onClick={onAdd}>
+            <Plus className="size-5" aria-hidden /> 15 s
+          </Button>
+          <Button variant="gray" size="md" className="flex-1" onClick={onPause}>
+            {paused ? <Play className="size-5" aria-hidden /> : <Pause className="size-5" aria-hidden />} {paused ? "Resume" : "Pause"}
+          </Button>
+        </div>
+        <Button onClick={onSkip}>
+          <SkipForward className="size-5" aria-hidden /> Skip rest
         </Button>
       </div>
     </main>
