@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/*
+ * Amadora tokens — the brand design system: Primary blue #0066FF, On Dark #0B0B0F, white surfaces
+ * on a #F6F7FA background, Light Blue tints, Inter. See docs/design-system.md.
+ * Light by default, dark under the phone's dark mode, and always dark inside `.theme-dark`
+ * (the welcome screen and the black "elevated" cards). Components use the Tailwind names, never a hex.
+ */
+:root {
+  --c-canvas: #f6f7fa;
+  --c-surface: #ffffff;
+  --c-raised: #f6f7fa;
+  --c-fill: #eef0f3;
+  --c-fill-2: #e2e5ea;
+  --c-label: #1a1a1a;
+  --c-label-2: #676c76;
+  --c-label-3: #a4a8b0;
+  --c-separator: #e6e8ec;
+  --c-primary: #0066ff;
+  --c-primary-hover: #0047d6;
+  --c-on-primary: #ffffff;
+  --c-accent: #0066ff;
+  --c-on-accent: #ffffff;
+  --c-accent-ink: #0058db;
+  --c-accent-soft: #e8f1ff;
+  --c-success: #12b76a;
+  --c-success-ink: #067647;
+  --c-success-soft: #e7f8ee;
+  --c-danger: #d92d20;
+  --c-danger-ink: #c01c28;
+  --c-danger-soft: #fdecec;
+  --c-danger-fill: #d92d20;
+  --c-figure: #1a1a1a;
+  --c-logo-ink: #0b0b0f;
+  --c-hero: #0b0b0f;
+  --c-bar: #ffffff;
+  --c-scrim: rgb(11 11 15 / 0.45);
+  --c-series-1: #2a78d6;
+  --c-series-2: #eb6834;
+  --c-series-3: #1baf7a;
+  --c-seq-1: #b7d3f6;
+  --c-seq-2: #86b6ef;
+  --c-seq-3: #5598e7;
+  --c-seq-4: #256abf;
+  --c-seq-5: #104281;
+  --c-grid: #e6e8ec;
+  --c-axis: #c9ccd2;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-canvas: #0b0b0f;
+    --c-surface: #16161b;
+    --c-raised: #1f1f26;
+    --c-fill: #26262e;
+    --c-fill-2: #30303a;
+    --c-label: #f5f6f8;
+    --c-label-2: #a3a7b0;
+    --c-label-3: #5c5f68;
+    --c-separator: #26262e;
+    --c-accent-ink: #5c9dff;
+    --c-accent-soft: #0f2547;
+    --c-success-ink: #4fd18b;
+    --c-success-soft: #0d2a1c;
+    --c-danger: #ff6b61;
+    --c-danger-ink: #ff8a80;
+    --c-danger-soft: #3a1414;
+    --c-figure: #f5f6f8;
+    --c-logo-ink: #ffffff;
+    --c-hero: #16161b;
+    --c-bar: #16161b;
+    --c-grid: #26262e;
+    --c-axis: #3a3a44;
+    --c-series-1: #3987e5;
+    --c-series-2: #d95926;
+    --c-series-3: #199e70;
+    --c-seq-1: #184f95;
+    --c-seq-2: #1c5cab;
+    --c-seq-3: #2a78d6;
+    --c-seq-4: #5598e7;
+    --c-seq-5: #9ec5f4;
+    color-scheme: dark;
+  }
+}
+
+/* The same dark set, forced: the welcome screen and black elevated cards. Keep in step with the block above. */
+.theme-dark {
+  --c-canvas: #0b0b0f;
+  --c-surface: #16161b;
+  --c-raised: #1f1f26;
+  --c-fill: #26262e;
+  --c-fill-2: #30303a;
+  --c-label: #f5f6f8;
+  --c-label-2: #a3a7b0;
+  --c-label-3: #5c5f68;
+  --c-separator: #26262e;
+  --c-accent-ink: #5c9dff;
+  --c-accent-soft: #0f2547;
+  --c-success-ink: #4fd18b;
+  --c-success-soft: #0d2a1c;
+  --c-danger: #ff6b61;
+  --c-danger-ink: #ff8a80;
+  --c-danger-soft: #3a1414;
+  --c-figure: #f5f6f8;
+  --c-logo-ink: #ffffff;
+  --c-bar: #16161b;
+  --c-grid: #26262e;
+  --c-axis: #3a3a44;
+  --c-series-1: #3987e5;
+  --c-series-2: #d95926;
+  --c-series-3: #199e70;
+  --c-seq-1: #184f95;
+  --c-seq-2: #1c5cab;
+  --c-seq-3: #2a78d6;
+  --c-seq-4: #5598e7;
+  --c-seq-5: #9ec5f4;
+  color-scheme: dark;
+  color: var(--c-label);
+}
+
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-fill: var(--c-fill);
+  --color-fill-2: var(--c-fill-2);
+  --color-label: var(--c-label);
+  --color-label-2: var(--c-label-2);
+  --color-label-3: var(--c-label-3);
+  --color-separator: var(--c-separator);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-on-primary: var(--c-on-primary);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-success: var(--c-success);
+  --color-success-ink: var(--c-success-ink);
+  --color-success-soft: var(--c-success-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-ink: var(--c-danger-ink);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-danger-fill: var(--c-danger-fill);
+  --color-figure: var(--c-figure);
+  --color-logo-ink: var(--c-logo-ink);
+  --color-hero: var(--c-hero);
+  --color-bar: var(--c-bar);
+  --color-scrim: var(--c-scrim);
+  --color-series-1: var(--c-series-1);
+  --color-series-2: var(--c-series-2);
+  --color-series-3: var(--c-series-3);
+  --color-seq-1: var(--c-seq-1);
+  --color-seq-2: var(--c-seq-2);
+  --color-seq-3: var(--c-seq-3);
+  --color-seq-4: var(--c-seq-4);
+  --color-seq-5: var(--c-seq-5);
+  --color-grid: var(--c-grid);
+  --color-axis: var(--c-axis);
+
+  /* Inter for everything; the "amadora" wordmark alone uses a geometric face to match the logo. */
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-wordmark: "Outfit Variable", "Outfit", "Inter Variable", sans-serif;
+
+  --radius-cell: 1.25rem;
+  --radius-card: 1.5rem;
+  --radius-button: 999px;
+}
+
+html {
+  background: var(--c-canvas);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--c-canvas);
+  color: var(--c-label);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-feature-settings: "cv11", "ss01";
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+/*
+ * The brand type scale (Inter): H1 40/48 bold, H2 32/40 bold, H3 24/32 semibold, H4 18/28 semibold,
+ * Body 16/24, Caption 14/20, Small 12/16. Utility names map onto it.
+ */
+@utility text-display {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+@utility text-large-title {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+@utility text-title-1 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@utility text-title-2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+@utility text-title-3 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility text-headline {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+@utility text-body {
+  font-size: 16px;
+  line-height: 24px;
+}
+@utility text-callout {
+  font-size: 15px;
+  line-height: 22px;
+}
+@utility text-subhead {
+  font-size: 14px;
+  line-height: 20px;
+}
+@utility text-footnote {
+  font-size: 13px;
+  line-height: 18px;
+}
+@utility text-caption {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Safe areas for the Home Screen app. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* The brand's soft lift for floating things (the tab bar, icon buttons). */
+@utility shadow-float {
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.04),
+    0 8px 24px rgb(16 24 40 / 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Numbers that change (timers, reps, scores) never jitter. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
