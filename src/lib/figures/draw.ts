@@ -37,10 +37,14 @@ export function frameOf(pose: Pose, m: Motion): Frame {
   return { strokes: strokes(j, m.view), head: j.head, joints: j };
 }
 
-/** Props as SVG element descriptions: [tag, attributes]. Drawn behind the figure. */
+/**
+ * Props as SVG element descriptions: [tag, attributes]. Drawn behind the figure. Attribute names
+ * are React's (`strokeWidth`), since `<Figure>` spreads them onto elements; `figureSvg` converts
+ * them to SVG's (`stroke-width`) when it writes markup.
+ */
 export function propShapes(m: Motion, vb: ViewBox): Array<[string, Record<string, string | number>]> {
   const out: Array<[string, Record<string, string | number>]> = [];
-  out.push(["line", { x1: vb.x, y1: 0, x2: vb.x + vb.w, y2: 0, "stroke-width": 1.4 }]);
+  out.push(["line", { x1: vb.x, y1: 0, x2: vb.x + vb.w, y2: 0, strokeWidth: 1.4 }]);
   for (const p of m.props ?? []) out.push(...prop(p));
   return out;
 }
@@ -52,8 +56,8 @@ function prop(p: Prop): Array<[string, Record<string, string | number>]> {
       if (p.label === "chair") {
         return [
           ["rect", { x: p.x, y, width: p.w, height: 3.2, rx: 1.6 }],
-          ["line", { x1: p.x + 3, y1: y + 3, x2: p.x + 3, y2: 0, "stroke-width": 2.2 }],
-          ["line", { x1: p.x + p.w - 3, y1: y + 3, x2: p.x + p.w - 3, y2: 0, "stroke-width": 2.2 }],
+          ["line", { x1: p.x + 3, y1: y + 3, x2: p.x + 3, y2: 0, strokeWidth: 2.2 }],
+          ["line", { x1: p.x + p.w - 3, y1: y + 3, x2: p.x + p.w - 3, y2: 0, strokeWidth: 2.2 }],
         ];
       }
       return [["rect", { x: p.x, y, width: p.w, height: p.h, rx: 3 }]];
@@ -61,16 +65,16 @@ function prop(p: Prop): Array<[string, Record<string, string | number>]> {
     case "table":
       return [
         ["rect", { x: p.x, y: -p.h, width: p.w, height: 3, rx: 1.5 }],
-        ["line", { x1: p.x + 3, y1: -p.h + 3, x2: p.x + 3, y2: 0, "stroke-width": 2.2 }],
-        ["line", { x1: p.x + p.w - 3, y1: -p.h + 3, x2: p.x + p.w - 3, y2: 0, "stroke-width": 2.2 }],
+        ["line", { x1: p.x + 3, y1: -p.h + 3, x2: p.x + 3, y2: 0, strokeWidth: 2.2 }],
+        ["line", { x1: p.x + p.w - 3, y1: -p.h + 3, x2: p.x + p.w - 3, y2: 0, strokeWidth: 2.2 }],
       ];
     case "wall":
       return [["rect", { x: p.x, y: -104, width: 3, height: 104, rx: 1 }]];
     case "bar":
       return [
-        ["line", { x1: p.at[0] - 14, y1: -p.at[1], x2: p.at[0] + 14, y2: -p.at[1], "stroke-width": 3 }],
-        ["line", { x1: p.at[0] - 14, y1: -p.at[1] - 6, x2: p.at[0] - 14, y2: -p.at[1] + 2, "stroke-width": 2 }],
-        ["line", { x1: p.at[0] + 14, y1: -p.at[1] - 6, x2: p.at[0] + 14, y2: -p.at[1] + 2, "stroke-width": 2 }],
+        ["line", { x1: p.at[0] - 14, y1: -p.at[1], x2: p.at[0] + 14, y2: -p.at[1], strokeWidth: 3 }],
+        ["line", { x1: p.at[0] - 14, y1: -p.at[1] - 6, x2: p.at[0] - 14, y2: -p.at[1] + 2, strokeWidth: 2 }],
+        ["line", { x1: p.at[0] + 14, y1: -p.at[1] - 6, x2: p.at[0] + 14, y2: -p.at[1] + 2, strokeWidth: 2 }],
       ];
     case "mat":
       return [];
@@ -96,7 +100,7 @@ export function figureSvg(m: Motion, t: number, opts: { ink?: string; prop?: str
   const propInk = opts.prop ?? "#aeaeb2";
   const vb = viewBoxFor(m);
   const f = frameAt(m, t);
-  const attrs = (a: Record<string, string | number>) => Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ");
+  const attrs = (a: Record<string, string | number>) => Object.entries(a).map(([k, v]) => `${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${v}"`).join(" ");
   const props = propShapes(m, vb)
     .map(([tag, a]) => `<${tag} ${attrs(a)} ${tag === "line" ? `stroke="${propInk}"` : `fill="${propInk}"`} stroke-linecap="round"/>`)
     .join("");
