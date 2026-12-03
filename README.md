@@ -9,6 +9,10 @@ It's a Progressive Web App: one Next.js codebase that installs on iPhone and And
 browser. Workouts live on the phone. Signing in with Google adds a daily encrypted backup and
 reminders; nothing else leaves the phone.
 
+| Welcome | Today | Follow the figure | Exercises | Exercise |
+| --- | --- | --- | --- | --- |
+| ![Welcome screen: stronger habits, happier you](docs/screenshots/welcome.webp) | ![Today's plan sized to 15, 25 or 45 minutes](docs/screenshots/today.webp) | ![An animated figure to follow for each move](docs/screenshots/workout.webp) | ![Exercise library by movement, with your current level marked](docs/screenshots/library.webp) | ![One exercise: reps, level, equipment and how to do it](docs/screenshots/exercise.webp) |
+
 - Architecture: [`docs/arch-overview.md`](docs/arch-overview.md)
 - Design system: [`docs/design-system.md`](docs/design-system.md)
 - Invariants: [`AGENTS.md`](AGENTS.md)
