@@ -1,7 +1,8 @@
 # Amadora — On-phone data
 
 Everything about a person's training lives in the phone's IndexedDB, mirrored in memory while the
-app runs. The server never sees it in readable form.
+app runs. The server sees it in readable form only for the owner (`HEALTH_OWNER_EMAIL`), as a copy
+rebuilt from each backup ([arch-health.md](./arch-health.md)). The phone stays the source of truth.
 
 > Related: [arch-overview.md](./arch-overview.md) · [arch-backup.md](./arch-backup.md) (where snapshots go) ·
 > [arch-training-engine.md](./arch-training-engine.md) (what's derived from it)

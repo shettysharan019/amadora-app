@@ -2,10 +2,12 @@
 
 Amadora is a daily home-workout coach for a person and a few friends. Each day it builds a plan
 from the person's levels, guides them through it with an animated figure, collects how each set
-felt, and adjusts. It is a Next.js Progressive Web App whose data lives on the phone.
+felt, and adjusts. It is a Next.js Progressive Web App whose data lives on the phone. For the
+owner, workouts are also mirrored to the server next to their watch data, so Claude can read both.
 
 > Related: [arch-data.md](./arch-data.md) (the on-phone store and snapshots) ·
 > [arch-backup.md](./arch-backup.md) (sign-in, daily backup, reminders) ·
+> [arch-health.md](./arch-health.md) (the owner's workouts on the server, watch data, Sync now) ·
 > [arch-training-engine.md](./arch-training-engine.md) (plans and progression) ·
 > [arch-strength-score.md](./arch-strength-score.md) (how scores are computed) ·
 > [arch-figures.md](./arch-figures.md) (the animated figures) ·
@@ -20,6 +22,7 @@ felt, and adjusts. It is a Next.js Progressive Web App whose data lives on the p
 ┌───────────────────────────────────────────┐   HTTPS   ┌────────────────────┐
 │ static pages (all prerendered)            │──────────▶│ /api/auth  (Google) │──▶ Neon Postgres
 │ store.ts ── memory ⇄ IndexedDB (the copy) │           │ /api/backup  (1/day)│     users, backups (sealed),
+│                                           │           │ /api/health/summary │     sessions (owner), health.*
 │ engine/  plan · progression · scores      │           │ /api/push, reminder │     push_subscriptions, reminders
 │ figures/ rig + motions → <Figure>         │           │ /api/cron/remind    │◀── cron-job.org (one job/person)
 │ sw.js    offline shell + push             │◀── push ──│                     │
@@ -27,7 +30,8 @@ felt, and adjusts. It is a Next.js Progressive Web App whose data lives on the p
 ```
 
 Nothing a workout needs is on the network: pages, exercises, figures and the engine ship with
-the app, and the service worker caches them. The server exists only for backup and reminders.
+the app, and the service worker caches them. The server is for backup, reminders and the owner's
+watch data. `health.*` is filled by `../health-pipeline`, which also serves Claude.
 
 ## 2. Stack
 
@@ -44,6 +48,7 @@ the app, and the service worker caches them. The server exists only for backup a
 | Push | Web Push (VAPID) via `web-push` | iOS 16.4+ once installed, Android, desktop |
 | Schedules | cron-job.org, one job per person | Exact minute, free, and Neon only wakes when due |
 | Charts | Hand-built SVG | Small, offline, matches the dataviz rules |
+| Watch data | `../health-pipeline` (HC Webhook ingest + MCP server) in the same Neon database | One place for workouts, sleep and heart rate; Claude reads it read-only |
 | Tests | Vitest | Engine, snapshot and crypto |
 
 ## 3. Directory map
@@ -62,8 +67,9 @@ the app, and the service worker caches them. The server exists only for backup a
 | `src/lib/figures/` | The skeleton rig, every exercise's keyframes, SVG drawing |
 | `src/lib/body/shapes.ts` | Body-map silhouettes and muscle shapes |
 | `src/lib/store/` | Types, IndexedDB, the store, snapshot format |
-| `src/lib/sync/client.ts` | Every call from the phone to the server |
-| `src/lib/server/` | Schema, Neon client, sealing, push sending, cron-job.org |
+| `src/lib/sync/client.ts` | Every call from the phone to the server (backup, push, reminder) |
+| `src/lib/health/` | Watch card: summary shape, HC Webhook trigger, local settings |
+| `src/lib/server/` | Schema, Neon client, sealing, push sending, cron-job.org, the owner's session mirror, the watch card query |
 | `src/components/` | UI primitives, the logo (`brand/`), figure, body map, charts, workout pieces |
 | `public/sw.js` | Offline cache and push |
 | `scripts/` | Figure contact sheet, body map render, icon generator (from the logo) |
@@ -81,6 +87,7 @@ All optional: without them the app runs fully on the phone with backup and remin
 | `CRONJOB_API_KEY` | Creates each person's reminder job at cron-job.org |
 | `CRON_SECRET` | Bearer token cron-job.org sends to `/api/cron/remind` |
 | `APP_URL` | Public URL the reminder jobs call |
+| `HEALTH_OWNER_EMAIL` | The one account whose workouts are mirrored and who sees the watch card |
 
 ## 5. Commands
 
@@ -94,6 +101,9 @@ All optional: without them the app runs fully on the phone with backup and remin
 ## 6. Limits, honestly
 
 - **No Apple Health.** A web app can't read HealthKit. Planned options are in `arch-backup.md`.
+  Android watch data comes in through Health Connect and HC Webhook (`arch-health.md`).
+- **"Sync now" can't reach the watch.** It starts HC Webhook on the phone. Huawei Health and
+  Health Sync move data on their own schedule.
 - **A lost phone loses what happened since the last backup** — at most the session in progress,
   since a backup runs right after each workout.
 - **Backups only run while the app is open.** iPhone web apps can't run in the background.

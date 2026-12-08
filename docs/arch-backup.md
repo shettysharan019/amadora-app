@@ -12,9 +12,11 @@ person signs in with Google.
 
 ```
 after a workout, or on open if >20 h since the last
+  (also right after a hand-logged, edited or deleted workout)
   phone: snapshot JSON ─gzip─▶ PUT /api/backup ─seal (AES-256-GCM)─▶ backups
                                                   slot 1 ← slot 0, slot 0 ← new   (one batch)
                                                   users.last_trained_on ← x-last-trained
+                                                  owner only: sessions ← the snapshot's workouts (arch-health.md)
 
 new phone: sign in ─▶ GET /api/backup (exists? when? how many?) ─▶ "Restore my history"
            GET /api/backup/download ─unseal─▶ gunzip ─▶ replace local data
@@ -71,6 +73,7 @@ The readiness check-in (sleep, soreness) is the stand-in today.
 
 ## 5. Extending it
 
-New server-side state must not hold workout data (AGENTS.md #1). Add a table to `schema.ts`,
+New server-side state must not hold workout data, except the owner's `sessions` mirror (AGENTS.md #1,
+[arch-health.md](./arch-health.md)). Add a table to `schema.ts`,
 `npm run db:generate`, `npm run db:migrate`, and an `ON DELETE CASCADE` reference to `users` so
 account deletion still removes everything.
