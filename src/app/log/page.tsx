@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/list";
 import { SessionEditor } from "@/components/workout/session-editor";
 import { KIND_TITLES } from "@/lib/engine/plan";
 import { actions } from "@/lib/store/store";
+import { backupIfDue } from "@/lib/sync/client";
 import type { EntryLog, SessionKind } from "@/lib/store/types";
 import { newId } from "@/lib/workout/active";
 
@@ -34,6 +35,7 @@ function LogWorkout() {
     if (!entries.length || !day) return;
     const at = Date.parse(`${day}T12:00:00`);
     actions.saveSession({ id: newId(), date: day, startedAt: at, endedAt: at, kind, rotation: null, entries: entries.filter((e) => e.sets.length), source: "manual" });
+    void backupIfDue(true);
     router.replace("/history");
   }
 

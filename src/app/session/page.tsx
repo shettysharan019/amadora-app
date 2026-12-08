@@ -15,6 +15,7 @@ import { exercise } from "@/lib/exercises/catalog";
 import { KIND_TITLES } from "@/lib/engine/plan";
 import { formatDuration, formatLong, formatTime } from "@/lib/dates";
 import { actions, useStore } from "@/lib/store/store";
+import { backupIfDue } from "@/lib/sync/client";
 import type { EntryLog } from "@/lib/store/types";
 
 export default function SessionPage() {
@@ -60,6 +61,7 @@ function SessionView() {
               bold
               onClick={() => {
                 actions.saveSession({ ...session, entries: editing.filter((e) => e.sets.length) });
+                void backupIfDue(true);
                 setEditing(null);
               }}
             >
@@ -125,6 +127,7 @@ function SessionView() {
         confirm="Delete workout"
         onConfirm={() => {
           actions.deleteSession(session.id);
+          void backupIfDue(true);
           router.replace("/history");
         }}
       />

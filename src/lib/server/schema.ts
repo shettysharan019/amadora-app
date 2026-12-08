@@ -1,9 +1,12 @@
 /**
- * The server keeps as little as possible: who you are (from Google), your latest two backups
- * (encrypted, opaque to the server's own queries), your push endpoints and your reminder time.
- * No workout rows, ever — those live on the phone. See docs/arch-backup.md.
+ * The server keeps: who you are (from Google), your latest two backups (sealed), your push
+ * endpoints, your reminder time and — for the owner only — a readable mirror of each workout, so
+ * Claude can read it next to the watch data in the `health` schema. See docs/arch-health.md.
+ *
+ * Only `public` is Drizzle's. `health.*` and `mcp_auth.*` belong to ../health-pipeline's migrator.
  */
-import { boolean, integer, pgTable, primaryKey, smallint, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import type { EntryLog } from "@/lib/store/types";
+import { boolean, index, integer, jsonb, pgTable, primaryKey, smallint, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -55,3 +58,34 @@ export const reminders = pgTable("reminders", {
   cronJobId: integer("cron_job_id"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/**
+ * The owner's workouts, mirrored from the snapshot each backup sends (the phone stays the source
+ * of truth). Facts only, the same shape as `SessionLog`: nothing derived is stored here, and heart
+ * rate is read from `health.instant_sample` by the session's time window. The phone's session id
+ * is the key, so a re-sent snapshot overwrites and a deleted session drops out.
+ */
+export const sessions = pgTable(
+  "sessions",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    id: text("id").notNull(),
+    /** The phone's calendar day key (YYYY-MM-DD), as `SessionLog.date`. */
+    day: text("day").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
+    endedAt: timestamp("ended_at", { withTimezone: true }).notNull(),
+    kind: text("kind").notNull(),
+    rotation: smallint("rotation"),
+    variant: text("variant"),
+    source: text("source").notNull(),
+    warmup: boolean("warmup"),
+    cooldown: boolean("cooldown"),
+    readinessSleep: smallint("readiness_sleep"),
+    readinessSoreness: smallint("readiness_soreness"),
+    entries: jsonb("entries").$type<EntryLog[]>().notNull(),
+    syncedAt: timestamp("synced_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.id] }), index("sessions_user_started_idx").on(t.userId, t.startedAt)],
+);
