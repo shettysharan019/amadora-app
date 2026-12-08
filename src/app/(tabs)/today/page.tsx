@@ -8,6 +8,7 @@ import { useHour, useToday } from "@/components/app/gate";
 import { NavBar, Page } from "@/components/ui/nav";
 import { Logo } from "@/components/brand/logo";
 import { ProfileButton } from "@/components/app/profile-button";
+import { HealthCard } from "@/components/app/health-card";
 import { Card, CardHeader, IconTile, SeeAll } from "@/components/ui/list";
 import { Button, Segmented } from "@/components/ui/controls";
 import { Rings } from "@/components/ui/ring";
@@ -279,6 +280,8 @@ export default function TodayPage() {
             </div>
           </section>
         </Card>
+
+        {data.meta.ownerId ? <HealthCard today={today} /> : null}
 
         {view.streak.days >= 2 ? (
           <Link href="/progress" className="mt-5 block active:opacity-90">

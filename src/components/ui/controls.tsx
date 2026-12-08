@@ -199,7 +199,7 @@ export function TextField({
   placeholder: string;
   label: string;
   autoComplete?: string;
-  type?: "text" | "search" | "email";
+  type?: "text" | "search" | "email" | "password" | "number";
 }) {
   return (
     <label className="flex h-12 items-center gap-3 rounded-full border-[1.5px] border-separator bg-surface px-4 focus-within:border-primary">

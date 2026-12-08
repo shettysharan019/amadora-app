@@ -58,3 +58,42 @@ export const COPY = {
   offlineBackup: "You're offline. Your workouts are safe on this phone and will back up when you reconnect.",
   saveFailed: "Couldn't save to this phone. Free up some space and try again.",
 } as const;
+
+/** The watch card on Today and Settings ▸ Watch sync. See docs/arch-health.md. */
+export const HEALTH = {
+  title: "From your watch",
+  syncNow: "Sync now",
+  syncing: "Syncing…",
+  loading: "Getting your watch data…",
+  emptyTitle: "No watch data yet",
+  emptyBody: "Once HC Webhook sends its first sync, last night's sleep and your heart rate show here.",
+  sleep: "Sleep",
+  restingHr: "Resting heart rate",
+  lastWorkout: "Last workout",
+  noSleep: "No sleep recorded last night",
+  noRestingHr: "Not measured in the last day and a half",
+  noWorkoutHr: "No heart rate in that window. Wear the watch while you train.",
+  noRecentWorkout: "No guided workout in the last 7 days",
+  watchSent: (when: string) => `Watch data sent ${when}`,
+  updated: (when: string) => `Checked ${when}`,
+  result: {
+    synced: "Synced from HC Webhook. Showing the latest.",
+    "no-new-data": "HC Webhook had nothing new. Showing the latest saved data.",
+    unreachable: "Couldn't reach HC Webhook on this phone. Showing the latest saved data.",
+    unauthorized: "HC Webhook refused the token. Check Settings ▸ Watch sync.",
+    failed: "HC Webhook couldn't finish the sync. Showing the latest saved data.",
+    off: "Showing the latest saved data. Turn on Watch sync in Settings to pull from this phone.",
+  },
+  offline: "You're offline. Showing the data from your last check.",
+  fetchFailed: "Couldn't read your watch data. Try again in a minute.",
+  settingsHeader: "Watch sync",
+  settingsFooter:
+    "Sync now asks HC Webhook on this phone to send the latest from Health Connect. Turn on its local HTTP server and its auth, then paste the same token here. It stays on this phone. HC Webhook sends on its own at 7:00 every morning.",
+  settingsToggle: "Start HC Webhook from this phone",
+  port: "Port",
+  token: "Local HTTP token",
+  test: "Test connection",
+  testOk: "HC Webhook is answering.",
+  testUnreachable: "No answer. Check that HC Webhook's local HTTP server is on and the port matches.",
+  testUnauthorized: "HC Webhook refused the token. Copy it again from HC Webhook.",
+} as const;

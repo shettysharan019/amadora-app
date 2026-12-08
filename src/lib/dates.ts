@@ -87,6 +87,13 @@ export function formatTime(ms: number, zone = deviceZone()): string {
   return new Intl.DateTimeFormat(undefined, { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(new Date(ms));
 }
 
+/** Minutes since midnight on the phone's clock (0–1439), in `zone`. */
+export function minuteOfDay(ms: number, zone = deviceZone()): number {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms));
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return get("hour") * 60 + get("minute");
+}
+
 /** "HH:MM" (24h, as stored) shown the phone's way. */
 export function formatClock(hhmm: string): string {
   const [h, m] = hhmm.split(":").map(Number);

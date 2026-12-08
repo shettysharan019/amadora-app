@@ -6,6 +6,7 @@ import { signIn, signOut } from "next-auth/react";
 import { Bell, CloudUpload, Download, Dumbbell, HeartPulse, LogOut, Mic, RotateCcw, Target, Timer, Trash2, Upload, User, UserRound, CalendarDays } from "lucide-react";
 import { Gate, useToday } from "@/components/app/gate";
 import { Logo } from "@/components/brand/logo";
+import { WatchSyncSettings } from "@/components/app/watch-sync-settings";
 import { NavBar, Page } from "@/components/ui/nav";
 import { Row, Section } from "@/components/ui/list";
 import { Button, Choice, Pill, Segmented, Stepper, TextField, Toggle } from "@/components/ui/controls";
@@ -272,6 +273,8 @@ function Settings() {
           )}
         </Section>
         {note ? <p className="mt-2 rounded-[var(--radius-cell)] bg-accent-soft px-4 py-3 text-subhead text-label" role="status">{note}</p> : null}
+
+        {signedIn ? <WatchSyncSettings /> : null}
 
         <Section header="Your data" footer="Export saves everything to one file. Import it on any phone to bring it back — importing the same file twice adds nothing.">
           <Row icon={Download} title="Export to a file" onClick={exportFile} />
